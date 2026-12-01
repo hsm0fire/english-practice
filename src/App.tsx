@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowLeft, ArrowRight, BookOpen, Headphones, Languages, PenLine, CheckCircle2,
-  Clock3, GraduationCap, Menu, Sparkles, Target, ChevronDown, RotateCcw
+  Clock3, GraduationCap, Sparkles, Target, ChevronDown, RotateCcw, Moon, Sun
 } from 'lucide-react';
 import { grammarQuestions } from './data/grammar';
 import ListeningAssessment from './ListeningAssessment';
 
-type Lang = 'en' | 'ar';
 type View = 'home' | 'test' | 'results' | 'listening';
 
 const copy = {
@@ -41,37 +40,6 @@ const copy = {
     nextLow: 'Focus on be, present simple, pronouns, articles, and basic word order.',
     homeLabel: 'Back to home', noAnswer: 'Please choose an answer first.'
   },
-  ar: {
-    navHome: 'الرئيسية', methodology: 'كيف يعمل الاختبار', start: 'ابدأ التقييم', heroEyebrow: 'رحلتك في تعلم الإنجليزية تبدأ هنا',
-    heroTitle: 'اكتشف مستواك في الإنجليزية بثقة.',
-    heroText: 'اختبار يقيّم مهاراتك باللغة الإنجليزية وفق إطار CEFR، ويحدد نقاط قوتك والجوانب التي تحتاج إلى تطوير.',
-    startNow: 'ابدأ الاختبار السريع', learnMore: 'استكشف المهارات', skillsTitle: 'أربع مهارات. صورة أوضح لمستواك.',
-    skillsSubtitle: 'اللغة الإنجليزية أكثر من قواعد. اكتشف المهارات الأساسية التي تكوّن مستواك.',
-    listening: 'الاستماع', listeningDesc: 'فهم المحادثات والإعلانات واللغة المنطوقة ضمن سياقها.',
-    reading: 'القراءة', readingDesc: 'قياس فهم النصوص والمعاني والمفردات والاستنتاج.',
-    writing: 'الكتابة', writingDesc: 'التعبير عن الأفكار بوضوح وتطوير القواعد والمفردات وتنظيم النص.',
-    grammar: 'القواعد', grammarDesc: 'اختبار فهم التراكيب والقواعد من المستوى الأساسي إلى المتقدم.',
-    levels: 'مستويات CEFR', levelsText: 'من المبتدئ إلى المتمكن، تعرف على مستواك والخطوة التالية.',
-    aboutTitle: 'تقييم مستند إلى معايير تعليمية معروفة',
-    aboutText: 'تستند أسئلة التدريب إلى إطار CEFR. هذا اختبار تدريبي مستقل وليس شهادة رسمية.',
-    begin: 'ابدأ الاختبار', question: 'السؤال', of: 'من', choose: 'اختر الإجابة الأنسب', next: 'السؤال التالي',
-    finish: 'عرض النتيجة', back: 'السابق', yourResult: 'نتيجتك', score: 'الدرجة', correct: 'إجابات صحيحة',
-    tryAgain: 'أعد الاختبار', home: 'العودة للرئيسية', feedback: 'مراجعة الإجابات', correctAnswer: 'الإجابة الصحيحة',
-    explanation: 'التوضيح', level: 'المستوى التقريبي', levelDesc: 'هذه نتيجة أولية مبنية على اختبار القواعد القصير فقط.',
-    quizTitle: 'اختبار سريع للقواعد', quizSubtitle: 'اختبار قصير كبداية. اختر الإجابة الصحيحة لكل سؤال.',
-    quizNotice: 'هذا الاختبار يقيس القواعد فقط، ولا يقيّم الاستماع أو القراءة أو الكتابة.',
-    minutes: 'حوالي 5 دقائق', questions: '12 سؤالاً', step: 'تقدمك', select: 'اختر إجابة للمتابعة',
-    footer: 'أداة تدريب مستقلة • مسترشدة بـ CEFR • ليست شهادة رسمية',
-    restart: 'إعادة الاختبار', skillComing: 'التقييم الكامل لهذه المهارة قيد التطوير', listeningAvailable: 'اختبار الاستماع متاح',
-    scoreLabel: 'دقة القواعد', strengths: 'ماذا تعني هذه النتيجة؟', nextSteps: 'خطوات مقترحة للتطوير',
-    strengthHigh: 'تستخدم كثيراً من القواعد بدقة جيدة. جرّب تراكيب أكثر تحدياً وجمل أطول.',
-    strengthMid: 'لديك أساس يمكنك تطويره. راجع القواعد التي تتكرر وتدرّب على استخدامها ضمن سياق.',
-    strengthLow: 'ابدأ بتراكيب الجمل الأساسية والقواعد اليومية، ثم انتقل تدريجياً إلى قواعد أكثر تعقيداً.',
-    nextHigh: 'تدرّب على الشرطيات والكلام المنقول والتراكيب المعقدة.',
-    nextMid: 'راجع الأزمنة وأدوات التعريف وحروف الجر وبناء الجملة.',
-    nextLow: 'ركز على فعل be والمضارع البسيط والضمائر وأدوات التعريف وترتيب الكلمات.',
-    homeLabel: 'العودة للرئيسية', noAnswer: 'يرجى اختيار إجابة أولاً.'
-  }
 } as const;
 
 const skills = [
@@ -99,13 +67,12 @@ function levelForScore(score: number) {
 }
 
 function App() {
-  const [lang, setLang] = useState<Lang>('en');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => typeof window !== 'undefined' && window.localStorage.getItem('lisan-theme') === 'dark' ? 'dark' : 'light');
   const [view, setView] = useState<View>('home');
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [showReview, setShowReview] = useState(false);
-  const t = copy[lang];
-  const rtl = lang === 'ar';
+  const t = copy.en;
   const questions = grammarQuestions;
   const current = questions[questionIndex];
   const score = useMemo(() => questions.filter(q => answers[q.id] === q.answerIndex).length, [questions, answers]);
@@ -115,13 +82,14 @@ function App() {
   const start = () => { setAnswers({}); setQuestionIndex(0); setShowReview(false); setView('test'); };
   const finish = () => setView('results');
   const skillLabel = (key: string) => t[key as keyof typeof t] as string;
+  const toggleTheme = () => setTheme(current => { const next = current === 'light' ? 'dark' : 'light'; window.localStorage.setItem('lisan-theme', next); return next; });
 
   return (
-    <div className={`app-shell ${rtl ? 'rtl' : 'ltr'}`} dir={rtl ? 'rtl' : 'ltr'}>
+    <div className={`app-shell ${theme === 'dark' ? 'dark' : 'light'}`} dir="ltr">
       <header className="site-header">
         <a className="brand" href="#" onClick={(e) => { e.preventDefault(); setView('home'); }}>
           <span className="brand-mark"><Languages size={22} /></span>
-          <span>Lisan<span className="brand-dot">.</span><small>{rtl ? 'اختبر لغتك' : 'English assessment'}</small></span>
+          <span>Lisan<span className="brand-dot">.</span><small>English assessment</small></span>
         </a>
         <nav className="desktop-nav">
           <button className="nav-link" onClick={() => setView('home')}>{t.navHome}</button>
@@ -129,8 +97,9 @@ function App() {
           <a className="nav-link" href="#about">{t.methodology}</a>
         </nav>
         <div className="header-actions">
-          <button className="language-button" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')} aria-label="Switch language">
-            <Languages size={17} /> {lang === 'en' ? 'العربية' : 'English'}
+          <button className="theme-button" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'} title={theme === 'light' ? 'Dark mode' : 'Light mode'}>
+            {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+            <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
           </button>
           {view === 'home' && <button className="header-cta" onClick={start}>{t.start}<ArrowRight size={16} /></button>}
         </div>
@@ -192,14 +161,14 @@ function App() {
         <p className="test-disclaimer">{t.quizNotice}</p>
       </main>}
 
-      {view === 'listening' && <ListeningAssessment lang={lang} onHome={() => setView('home')} />}
+      {view === 'listening' && <ListeningAssessment lang="en" onHome={() => setView('home')} />}
 
       {view === 'results' && <main className="results-page">
         <div className="results-header"><div className="result-success"><CheckCircle2 size={22}/></div><span className="section-label">{t.yourResult}</span><h1>{t.score}</h1><p>{t.levelDesc}</p></div>
-        <div className="result-summary"><div className="result-score"><span>{t.scoreLabel}</span><strong>{percent}%</strong><small>{score} / {questions.length} {t.correct}</small></div><div className="result-level"><span>{t.level}</span><strong>{level}</strong><small>{levels.find(l => l.name === level)?.[lang === 'ar' ? 'ar' : 'en']}</small></div></div>
+        <div className="result-summary"><div className="result-score"><span>{t.scoreLabel}</span><strong>{percent}%</strong><small>{score} / {questions.length} {t.correct}</small></div><div className="result-level"><span>{t.level}</span><strong>{level}</strong><small>{levels.find(l => l.name === level)?.en}</small></div></div>
         <div className="result-insight"><h2>{t.strengths}</h2><p>{percent >= 75 ? t.strengthHigh : percent >= 45 ? t.strengthMid : t.strengthLow}</p><h2>{t.nextSteps}</h2><p>{percent >= 75 ? t.nextHigh : percent >= 45 ? t.nextMid : t.nextLow}</p></div>
         <button className="review-toggle" onClick={() => setShowReview(v => !v)}>{t.feedback}<ChevronDown size={17}/></button>
-        {showReview && <div className="review-list">{questions.map((q, i) => <article className="review-item" key={q.id}><div className="review-question"><span className={answers[q.id] === q.answerIndex ? 'review-correct' : 'review-wrong'}>{answers[q.id] === q.answerIndex ? '✓' : '×'}</span><strong>{i+1}. {q.prompt}</strong></div><p>{t.correctAnswer}: <b>{q.options[q.answerIndex]}</b></p><p className="review-explanation">{t.explanation}: {lang === 'ar' ? q.explanationAr : q.explanation}</p></article>)}</div>}
+        {showReview && <div className="review-list">{questions.map((q, i) => <article className="review-item" key={q.id}><div className="review-question"><span className={answers[q.id] === q.answerIndex ? 'review-correct' : 'review-wrong'}>{answers[q.id] === q.answerIndex ? '✓' : '×'}</span><strong>{i+1}. {q.prompt}</strong></div><p>{t.correctAnswer}: <b>{q.options[q.answerIndex]}</b></p><p className="review-explanation">{t.explanation}: {q.explanation}</p></article>)}</div>}
         <div className="results-actions"><button className="primary-button" onClick={start}><RotateCcw size={17}/>{t.tryAgain}</button><button className="secondary-button" onClick={() => setView('home')}>{t.home}</button></div>
         <p className="test-disclaimer">{t.quizNotice}</p>
       </main>}
