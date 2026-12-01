@@ -245,3 +245,103 @@ a { color:inherit; text-decoration:none; }
  .listen-score-row>div { padding:16px; }
  .listen-score-row strong { font-size:35px; }
 }
+
+
+/* Theme toggle */
+.theme-button {
+  border:1px solid #e3e8f0; border-radius:11px; background:white; padding:10px 13px;
+  color:#47566d; display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700;
+}
+.theme-button:hover { border-color:#b9c8e3; background:#f7f9fd; }
+.app-shell { transition:background .2s ease,color .2s ease; }
+.app-shell.dark { background:#111827; color:#e5eaf3; color-scheme:dark; }
+.app-shell.dark .site-header,
+.app-shell.dark .levels-section { color:#e5eaf3; }
+.app-shell.dark .brand,
+.app-shell.dark .brand small,
+.app-shell.dark .nav-link,
+.app-shell.dark .back-button { color:#c1ccdc; }
+.app-shell.dark .brand-mark,
+.app-shell.dark .eyebrow,
+.app-shell.dark .test-chip { background:#243451; border-color:#344766; color:#a9c0ff; }
+.app-shell.dark .theme-button,
+.app-shell.dark .header-cta,
+.app-shell.dark .primary-button { background:#315fc9; color:#fff; border-color:#456fcf; }
+.app-shell.dark .theme-button { background:#202c40; border:1px solid #3b4b64; color:#e5eaf3; }
+.app-shell.dark .hero h1,
+.app-shell.dark .section-heading h2,
+.app-shell.dark .levels-copy h2,
+.app-shell.dark .about-section h2,
+.app-shell.dark .test-card-heading h1,
+.app-shell.dark .question-prompt,
+.app-shell.dark .result-insight h2,
+.app-shell.dark .review-question,
+.app-shell.dark .listen-heading h1,
+.app-shell.dark .listen-results h1,
+.app-shell.dark .listen-prompt,
+.app-shell.dark .listen-review h2 { color:#edf2fb; }
+.app-shell.dark .hero-copy,
+.app-shell.dark .section-heading p,
+.app-shell.dark .levels-copy p,
+.app-shell.dark .about-section p,
+.app-shell.dark .test-card-heading p,
+.app-shell.dark .test-time,
+.app-shell.dark .question-hint,
+.app-shell.dark .question-count,
+.app-shell.dark .test-disclaimer,
+.app-shell.dark .listen-heading p,
+.app-shell.dark .listen-results>p,
+.app-shell.dark .listen-hint,
+.app-shell.dark .listen-count,
+.app-shell.dark .listen-disclaimer { color:#a3b0c4; }
+.app-shell.dark .skills-section { background:#172235; }
+.app-shell.dark .skill-card,
+.app-shell.dark .about-section,
+.app-shell.dark .main-level,
+.app-shell.dark .floating-card,
+.app-shell.dark .test-card,
+.app-shell.dark .result-score,
+.app-shell.dark .result-level,
+.app-shell.dark .result-insight,
+.app-shell.dark .review-toggle,
+.app-shell.dark .review-item,
+.app-shell.dark .listen-card,
+.app-shell.dark .listen-results,
+.app-shell.dark .listen-review-item { background:#1c293d; border-color:#34445d; color:#dce5f2; }
+.app-shell.dark .skill-card h3,
+.app-shell.dark .floating-card,
+.app-shell.dark .main-level>span:last-child,
+.app-shell.dark .audio-copy strong,
+.app-shell.dark .audio-copy small,
+.app-shell.dark .review-toggle { color:#dce5f2; }
+.app-shell.dark .skill-card p,
+.app-shell.dark .skill-status,
+.app-shell.dark .result-score span,
+.app-shell.dark .result-level span,
+.app-shell.dark .result-score small,
+.app-shell.dark .result-level small,
+.app-shell.dark .review-item p,
+.app-shell.dark .listen-review-item p { color:#a3b0c4; }
+.app-shell.dark .secondary-button,
+.app-shell.dark .answer-option,
+.app-shell.dark .listen-option { background:#202e43; border-color:#3a4b65; color:#dce5f2; }
+.app-shell.dark .secondary-button:hover:not(:disabled),
+.app-shell.dark .answer-option:hover,
+.app-shell.dark .listen-option:hover { background:#293b55; }
+.app-shell.dark .answer-option.selected,
+.app-shell.dark .listen-option.selected { background:#263d69; border-color:#668be8; color:#dce7ff; }
+.app-shell.dark .progress-track,
+.app-shell.dark .listen-progress { background:#334158; }
+.app-shell.dark .audio-box,
+.app-shell.dark .listen-score-row>div { background:#202e43; border-color:#3a4b65; }
+.app-shell.dark .audio-icon { background:#2b3e60; color:#a9c0ff; }
+.app-shell.dark .listen-chip { background:#332b4d; color:#d0b9ff; }
+.app-shell.dark .site-footer { border-color:#34445d; color:#9eabc0; }
+.app-shell.dark .footer-brand { color:#dce5f2; }
+.app-shell.dark .review-explanation { border-color:#34445d; }
+.app-shell.dark .result-success,
+.app-shell.dark .listen-result-icon { background:#1e493d; color:#8de0b8; }
+.app-shell.dark .level-kicker { color:#a3b0c4; }
+@media(max-width:620px) {
+  .theme-button { padding:9px 10px; font-size:12px; }
+}
