@@ -120,29 +120,29 @@ function App() {
             </div>
             <div className="hero-visual" aria-label="English proficiency level illustration">
               <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
-              <div className="level-card main-level"><span className="level-kicker">CEFR LEVEL</span><strong>B1</strong><span>{rtl ? 'متوسط' : 'Intermediate'}</span></div>
-              <div className="floating-card float-top"><BookOpen size={17}/><span>{rtl ? 'فهم النصوص' : 'Reading skills'}</span></div>
-              <div className="floating-card float-bottom"><Headphones size={17}/><span>{rtl ? 'فهم المحادثات' : 'Listening skills'}</span></div>
+              <div className="level-card main-level"><span className="level-kicker">CEFR LEVEL</span><strong>B1</strong><span>Intermediate</span></div>
+              <div className="floating-card float-top"><BookOpen size={17}/><span>Reading skills</span></div>
+              <div className="floating-card float-bottom"><Headphones size={17}/><span>Listening skills</span></div>
               <div className="hero-decoration decor-a">Aa</div><div className="hero-decoration decor-b">✦</div>
             </div>
           </section>
 
           <section className="skills-section" id="skills">
-            <div className="section-heading"><span className="section-label">{rtl ? 'المهارات' : 'SKILLS'}</span><h2>{t.skillsTitle}</h2><p>{t.skillsSubtitle}</p></div>
+            <div className="section-heading"><span className="section-label">SKILLS</span><h2>{t.skillsTitle}</h2><p>{t.skillsSubtitle}</p></div>
             <div className="skill-grid">
               {skills.map(({ key, icon: Icon, color }) => <article className={`skill-card ${color}`} key={key}>
                 <div className="skill-icon"><Icon size={22}/></div><h3>{skillLabel(key)}</h3><p>{skillLabel(key + 'Desc')}</p>
-                <span className="skill-status">{key === 'grammar' ? (rtl ? 'اختبار متاح' : 'Quick test available') : key === 'listening' ? t.listeningAvailable : t.skillComing}</span>
+                <span className="skill-status">{key === 'grammar' ? 'Quick test available' : key === 'listening' ? t.listeningAvailable : t.skillComing}</span>
                 {(key === 'grammar' || key === 'listening') && <button className="skill-start" onClick={() => key === 'listening' ? setView('listening') : start()}>{t.begin}<ArrowRight size={15}/></button>}
               </article>)}
             </div>
           </section>
 
           <section className="levels-section">
-            <div className="levels-copy"><span className="section-label">{rtl ? 'إطار التقييم' : 'ASSESSMENT FRAMEWORK'}</span><h2>{t.levels}</h2><p>{t.levelsText}</p></div>
-            <div className="level-strip">{levels.map((item, i) => <div className={`level-item level-${i}`} key={item.name}><strong>{item.name}</strong><span>{rtl ? item.ar : item.en}</span></div>)}</div>
+            <div className="levels-copy"><span className="section-label">ASSESSMENT FRAMEWORK</span><h2>{t.levels}</h2><p>{t.levelsText}</p></div>
+            <div className="level-strip">{levels.map((item, i) => <div className={`level-item level-${i}`} key={item.name}><strong>{item.name}</strong><span>{item.en}</span></div>)}</div>
           </section>
-          <section className="about-section" id="about"><div className="about-icon"><CheckCircle2 size={24}/></div><div><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p><a href="https://www.coe.int/en/web/common-european-framework-reference-languages" target="_blank" rel="noreferrer">{rtl ? 'تعرف على إطار CEFR' : 'Explore the CEFR framework'} <ArrowRight size={15}/></a></div></section>
+          <section className="about-section" id="about"><div className="about-icon"><CheckCircle2 size={24}/></div><div><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p><a href="https://www.coe.int/en/web/common-european-framework-reference-languages" target="_blank" rel="noreferrer">Explore the CEFR framework <ArrowRight size={15}/></a></div></section>
         </main>
         <footer className="site-footer"><span className="footer-brand">Lisan.</span><span>{t.footer}</span></footer>
       </>}
