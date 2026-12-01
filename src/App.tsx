@@ -4,9 +4,10 @@ import {
   Clock3, GraduationCap, Menu, Sparkles, Target, ChevronDown, RotateCcw
 } from 'lucide-react';
 import { grammarQuestions } from './data/grammar';
+import ListeningAssessment from './ListeningAssessment';
 
 type Lang = 'en' | 'ar';
-type View = 'home' | 'test' | 'results';
+type View = 'home' | 'test' | 'results' | 'listening';
 
 const copy = {
   en: {
@@ -30,7 +31,7 @@ const copy = {
     quizNotice: 'This quick check evaluates grammar only. It does not assess listening, reading, or writing.',
     minutes: 'About 5 minutes', questions: '12 questions', step: 'Your progress', select: 'Select an answer to continue',
     footer: 'Independent practice tool • CEFR-informed • Not an official certification',
-    restart: 'Restart assessment', skillComing: 'Full skill assessment coming soon',
+    restart: 'Restart assessment', skillComing: 'Full skill assessment coming soon', listeningAvailable: 'Listening test available',
     scoreLabel: 'Grammar accuracy', strengths: 'What this score suggests', nextSteps: 'Suggested next steps',
     strengthHigh: 'You are applying many grammar patterns accurately. Try more challenging structures and longer sentences.',
     strengthMid: 'You have a foundation to build on. Review recurring grammar patterns and practice them in context.',
@@ -61,7 +62,7 @@ const copy = {
     quizNotice: 'هذا الاختبار يقيس القواعد فقط، ولا يقيّم الاستماع أو القراءة أو الكتابة.',
     minutes: 'حوالي 5 دقائق', questions: '12 سؤالاً', step: 'تقدمك', select: 'اختر إجابة للمتابعة',
     footer: 'أداة تدريب مستقلة • مسترشدة بـ CEFR • ليست شهادة رسمية',
-    restart: 'إعادة الاختبار', skillComing: 'التقييم الكامل لهذه المهارة قيد التطوير',
+    restart: 'إعادة الاختبار', skillComing: 'التقييم الكامل لهذه المهارة قيد التطوير', listeningAvailable: 'اختبار الاستماع متاح',
     scoreLabel: 'دقة القواعد', strengths: 'ماذا تعني هذه النتيجة؟', nextSteps: 'خطوات مقترحة للتطوير',
     strengthHigh: 'تستخدم كثيراً من القواعد بدقة جيدة. جرّب تراكيب أكثر تحدياً وجمل أطول.',
     strengthMid: 'لديك أساس يمكنك تطويره. راجع القواعد التي تتكرر وتدرّب على استخدامها ضمن سياق.',
@@ -162,8 +163,8 @@ function App() {
             <div className="skill-grid">
               {skills.map(({ key, icon: Icon, color }) => <article className={`skill-card ${color}`} key={key}>
                 <div className="skill-icon"><Icon size={22}/></div><h3>{skillLabel(key)}</h3><p>{skillLabel(key + 'Desc')}</p>
-                <span className="skill-status">{key === 'grammar' ? (rtl ? 'اختبار متاح' : 'Quick test available') : t.skillComing}</span>
-                {key === 'grammar' && <button className="skill-start" onClick={start}>{t.begin}<ArrowRight size={15}/></button>}
+                <span className="skill-status">{key === 'grammar' ? (rtl ? 'اختبار متاح' : 'Quick test available') : key === 'listening' ? t.listeningAvailable : t.skillComing}</span>
+                {(key === 'grammar' || key === 'listening') && <button className="skill-start" onClick={() => key === 'listening' ? setView('listening') : start()}>{t.begin}<ArrowRight size={15}/></button>}
               </article>)}
             </div>
           </section>
@@ -190,6 +191,8 @@ function App() {
         </div>
         <p className="test-disclaimer">{t.quizNotice}</p>
       </main>}
+
+      {view === 'listening' && <ListeningAssessment lang={lang} onHome={() => setView('home')} />}
 
       {view === 'results' && <main className="results-page">
         <div className="results-header"><div className="result-success"><CheckCircle2 size={22}/></div><span className="section-label">{t.yourResult}</span><h1>{t.score}</h1><p>{t.levelDesc}</p></div>
